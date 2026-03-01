@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rijoy Semi Jóias</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+
+    <!-- ================= CABEÇALHO ================= -->
+    <header>
+      <div class="topo">
+        <button class="menu-btn">&#9776;</button>
+        <div class="logo-box">
+          <img src="logo.jpeg" alt="Logo Rijoy Semi Jóias" class="logo" />
+        </div>
+        <div class="carrinho" id="abrir-carrinho">
+          🛒 (<span id="qtd-carrinho">0</span>)
+        </div>
+      </div>
+
+      <div class="barra-pesquisa">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Buscar produtos..."
+          autocomplete="off"
+        />
+      </div>
+    </header>
+
+    <!-- ================= MENU LATERAL================= -->
+    <nav class="menu-lateral" id="menuLateral">
+      <ul>
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#destaque">Destaque</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+
+    <!-- ================= OVERLAY ESCURO ================= -->
+    <div class="overlay"></div>
+
+    <!-- ================= CARROSSEL DE IMAGENS ================= -->
+    <section class="carrossel" id="inicio">
+      <div class="slides" id="slides">
+        <img src="banner.jpeg" alt="Banner Principal" />
+        <img src="banner1.jpeg" alt="banner1" />
+        <img src="banner2.jpeg" alt="banner2" />
+        <img src="banner3.jpeg" alt="banner3" />
+        <img src="banner4.jpeg" alt="banner4" />
+        <img src="banner5.jpeg" alt="banner5" />
+        <img src="banner6.jpeg" alt="banner6" />
+        <img src="banner7.jpeg" alt="banner7" />
+        <img src="banner8.jpeg" alt="banner8" />
+      </div>
+
+      <!-- SETAS DE NAVEGAÇÃO-->
+      <button class="seta prev" id="prev">&#10094;</button>
+      <button class="seta next" id="next">&#10095;</button>
+      <div class="bolinhas" id="bolinhas"></div>
+    </section>
+
+    <!-- ================= DESTAQUE ================= -->
+    <section id="destaque">
+      <h2>Destaque</h2>
+      <img src="destaque.jpeg" alt="Peça em destaque" class="destaque" />
+      <p>Nova coleção de semijoias delicadas e sofisticadas</p>
+    </section>
+
+    <!-- ================= PRODUTOS ================= -->
+    <section class="produtos">
+      <h2>Brilhe com Estilo</h2>
+      <div class="produtos-container" id="produtos-container"></div>
+
+      <!-- ================= MODAL IMAGEM ================= -->
+      <div id="modal" class="modal">
+        <span class="close" onclick="fecharModal()">&times;</span>
+        <span class="modal-prev" onclick="navegarModal(-1)">&#10094;</span>
+        <img id="modalImg" />
+        <span class="modal-next" onclick="navegarModal(1)">&#10095;</span>
+      </div>
+
+      <!-- LIGHTBOX -->
+      <div id="lightbox" class="lightbox">
+        <span class="close">&times;</span>
+        <img id="lightbox-img" src="" alt="imagem ampliada" />
+
+        <!-- BOTOES DE NAVEGACAO -->
+        <span class="prev">&#10094;</span>
+        <span class="next">&#10095;</span>
+      </div>
+
+      <!-- BOTAO VER MAIS -->
+      <div style="text-align: center; margin: 20px">
+        <button id="verMaisBtn">Ver todos os produtos</button>
+      </div>
+    </section>
+
+    <!-- CARRINHO LATERAL-->
+    <aside id="carrinho" class="carrinho">
+      <div class="carrinho-header">
+        <h2>Carrinho de Compras</h2>
+        <button id="fechar-carrinho">X</button>
+      </div>
+      <ul id="carrinho-lista"></ul>
+      <p id="total">Total: R$ 0,00</p>
+      <button class="btn-finalizar" onclick="finalizarCompra()">
+        Finalizar Compra
+      </button>
+    </aside>
+
+    <!-- SOBRE -->
+    <section id="sobre">
+      <h2>Sobre Nós</h2>
+      <img src="sobre1.jpeg" alt="Sobre Rijoy" class="sobre-img" />
+      <p>
+        A <strong>Rijoy Semi Jóias</strong> nasceu com o propósito de oferecer
+        peças sofisticadas, com qualidade e estilo, para realçar a beleza de
+        cada cliente.
+      </p>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato">
+      <h2>Contato</h2>
+      <p>
+        Entre em contato conosco pelo WhatsApp e descubra nossas coleções
+        exclusivas!
+      </p>
+    </section>
+
+    <div class="formas-pagamento">
+      <h3>Formas de pagamento</h3>
+      <img src="logo_visa.png" alt="Visa" />
+      <img src="logo_mastercard.png" alt="MasterCard" width="80" />
+      <img src="logo_pix.png" alt="Pix" width="80" />
+    </div>
+
+    <!-- ================= RODAPÉ ================= -->
+    <footer>
+      <p>&copy; 2025 Rijoy Semi Jóias. Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- BOTAO FLUTUANTE WHATS / INSTA -->
+    <a
+      href="https://www.instagram.com/joias_rijoycarlindaoficial"
+      class="instagram"
+      target="_blank"
+    >
+      <img
+        src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png"
+        alt="Instagram"
+      />
+    </a>
+    <a href="https://wa.me/5566992168747" class="whatsapp" target="_blank">
+      <img
+        src="https://cdn-icons-png.flaticon.com/512/733/733585.png"
+        alt="WhatsApp"
+      />
+    </a>
+
+    <!-- ================= SCRIPT ================= -->
+
+    <script>
+      // =================== MENU LATERAL ===================
+  const menuBtn = document.querySelector('.menu-btn');
+  const menuLateral = document.getElementById('menuLateral');
+  const overlay = document.querySelector('.overlay');
+
+  // =================== Abre / fecha o menu ===================
+  menuBtn.addEventListener('click', (event) => {
+    event.stopPropagation();
+    menuLateral.classList.toggle('ativo');
+  });
+
+  // =================== Fecha o menu ao clicar fora (overlay incluído) ===================
+  document.addEventListener('click', (event) => {
+    const clicouFora =
+      (!menuLateral.contains(event.target) &&
+       !menuBtn.contains(event.target)) ||
+      event.target === overlay; // se clicar no overlay
+
+    if (clicouFora && menuLateral.classList.contains('ativo')) {
+      menuLateral.classList.remove('ativo');
+    }
+  });
+
+  // =================== Fecha o menu com tecla ESC ===================
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menuLateral.classList.contains('ativo')) {
+      menuLateral.classList.remove('ativo');
+    }
+  });
+
+      // =================== CARROSSEL ===================
+      const slides = document.getElementById('slides');
+      const imagens = slides.querySelectorAll('img');
+      const bolinhas = document.getElementById('bolinhas');
+      let index = 0,
+        intervalo;
+
+      imagens.forEach((_, i) => {
+        const span = document.createElement('span');
+        if (i === 0) span.classList.add('ativo');
+        span.addEventListener('click', () => mostrarSlide(i));
+        bolinhas.appendChild(span);
+      });
+
+      function mostrarSlide(i) {
+        index = i;
+        slides.style.transform = `translateX(${-index * 100}%)`;
+        document
+          .querySelectorAll('.bolinhas span')
+          .forEach((b, j) => b.classList.toggle('ativo', j === i));
+      }
+
+      function next() {
+        index = (index + 1) % imagens.length;
+        mostrarSlide(index);
+      }
+      function prev() {
+        index = (index - 1 + imagens.length) % imagens.length;
+        mostrarSlide(index);
+      }
+      document.getElementById('next').onclick = next;
+      document.getElementById('prev').onclick = prev;
+
+      function iniciarAuto() {
+        intervalo = setInterval(next, 4000);
+      }
+      function pararAuto() {
+        clearInterval(intervalo);
+      }
+      slides.addEventListener('mouseover', pararAuto);
+      slides.addEventListener('mouseout', iniciarAuto);
+      iniciarAuto();
+
+      // LISTA DE PRODUTOS
+      const produtos = [
+        {
+          id: 2997,
+          nome: 'Argola',
+          descricao: 'Argola detalhe zirconia cod.:2997',
+          codigo: '2997',
+          preco: 249.9,
+          imagem: 'produto1.jpeg',
+        },
+        {
+          id: 3450,
+          nome: 'Anel',
+          descricao: 'Estilo Croissant Liso cod.:3450',
+          codigo: '3450',
+          preco: 229.9,
+          imagem: 'produto2.jpeg',
+        },
+        {
+          id: 3464,
+          nome: 'Brinco',
+          descricao: 'Brinco Coração zirconia cod.:3464',
+          codigo: '3464',
+          preco: 189.9,
+          imagem: 'produto3.jpeg',
+        },
+        {
+          id: 3281,
+          nome: 'Brinco',
+          descricao: 'Argola Zircônia Banho ouro 10 milésimos cod.:3281',
+          codigo: '3281',
+          preco: 139.9,
+          imagem: 'produto4.jpeg',
+        },
+        {
+          id: 883,
+          nome: 'Corrente',
+          descricao: 'Veneziana com pingente Espirito Santo cod.:883',
+          codigo: '883',
+          preco: 159.9,
+          imagem: 'produto5.jpeg',
+        },
+        {
+          id: 3474,
+          nome: 'Corrente',
+          descricao: 'Escapulário cruz cod.:3474',
+          codigo: '3474',
+          preco: 349.9,
+          imagem: 'produto6.jpeg',
+        },
+        {
+          id: 3608,
+          nome: 'Brinco',
+          descricao: 'Flor 5 pétalas zircônia cod.:3608',
+          codigo: '3608',
+          preco: 99.9,
+          imagem: 'produto7.jpeg',
+        },
+        {
+          id: 3948,
+          nome: 'Brinco',
+          descricao: 'Três Corações Pendurados zircônia cod.:3948',
+          codigo: '3948',
+          preco: 219.9,
+          imagem: 'destaque.jpeg',
+        },
+        {
+          id: 3714,
+          nome: 'Brinco',
+          descricao: 'Organic Texturizado cod.:3714',
+          codigo: '3714',
+          preco: 189.9,
+          imagem: 'produto9.jpeg',
+        },
+        {
+          id: 3714,
+          nome: 'Brinco',
+          descricao: 'Organic no Ródio Branco cod.:3714',
+          codigo: '3714',
+          preco: 189.9,
+          imagem: 'produto10.jpeg',
+        },
+        {
+          id: 3627,
+          nome: 'Brinco',
+          descricao: 'Pêndulo Circulo Liso Cod.:3627',
+          codigo: '3627',
+          preco: 329.9,
+          imagem: 'produto11.jpeg',
+        },
+        {
+          id: 3177,
+          nome: 'Brinco',
+          descricao: 'Flor Preta 18K Cod.:3177',
+          codigo: '3177',
+          preco: 179.9,
+          imagem: 'produto12.jpeg',
+        },
+        {
+          id: 3153,
+          nome: 'Brinco',
+          descricao: 'Pizza Preta 18K cod.:3153',
+          codigo: '3153',
+          preco: 119.9,
+          imagem: 'produto13.jpeg',
+        },
+        {
+          id: 3929,
+          nome: 'Brinco',
+          descricao: 'Redondo Organic Liso cod.:3929',
+          codigo: '3929',
+          preco: 179.9,
+          imagem: 'produto14.jpeg',
+        },
+        {
+          id: 3158,
+          nome: 'Brinco',
+          descricao: 'Trevo Cravejado 18K cod.:3158',
+          codigo: '3158',
+          preco: 229.9,
+          imagem: 'produto15.jpeg',
+        },
+        {
+          id: 3468,
+          nome: 'Brinco',
+          descricao: 'Moldura Organica Coração cod.:3468',
+          codigo: '3498',
+          preco: 119.9,
+          imagem: 'produto16.jpeg',
+        },
+        {
+          id: 3959,
+          nome: 'Brinco',
+          descricao: 'Brinco Coração Liso Achatado cod.:3959',
+          codigo: '3959',
+          preco: 99.9,
+          imagem: 'produto17.jpeg',
+        },
+        {
+          id: 3732,
+          nome: 'Brinco',
+          descricao: 'Brinco Elos Zirconia cod.:3732',
+          codigo: '3732',
+          preco: 269.9,
+          imagem: 'produto18.jpeg',
+        },
+        {
+          id: 3023,
+          nome: 'Brinco',
+          descricao: 'Brinco Trevo Zirconia 18K cod.:3023',
+          codigo: '3023',
+          preco: 239.9,
+          imagem: 'produto19.jpeg',
+        },
+
+        {
+          id: 3494,
+          nome: 'Brinco',
+          descricao: 'Brinco Trevo Zirconia Cravejado cod.:3494',
+          codigo: '3494',
+          preco: 219.9,
+          imagem: 'produto20.jpeg',
+        },
+
+        {
+          id: 3649,
+          nome: 'Brinco',
+          descricao: 'Brinco Agra cod.:3649',
+          codigo: '3649',
+          preco: 119.9,
+          imagem: 'produto21.jpeg',
+        },
+
+        {
+          id: 3605,
+          nome: 'Brinco',
+          descricao: 'Brinco Borboleta Metade zircônia cod.:3605',
+          codigo: '3605',
+          preco: 149.9,
+          imagem: 'produto22.jpeg',
+        },
+
+        {
+          id: 3021,
+          nome: 'Brinco',
+          descricao: 'Brinco Quadrado Com Perola 18K cod.:3021',
+          codigo: '3021',
+          preco: 149.9,
+          imagem: 'produto23.jpeg',
+        },
+
+        {
+          id: 2699,
+          nome: 'Brinco',
+          descricao: 'Brinco Gota Zircônia 18K cod.:2699',
+          codigo: '2699',
+          preco: 179.9,
+          imagem: 'produto24.jpeg',
+        },
+
+        {
+          id: 3685,
+          nome: 'Brinco',
+          descricao: 'Brinco Gota Prata cod.:3685',
+          codigo: '3685',
+          preco: 89.9,
+          imagem: 'produto25.jpeg',
+        },
+
+        {
+          id: 3685,
+          nome: 'Brinco',
+          descricao: 'Brinco Gota Dourado cod.:3685',
+          codigo: '3685',
+          preco: 89.9,
+          imagem: 'produto26.jpeg',
+        },
+
+        {
+          id: 1861,
+          nome: 'Brinco',
+          descricao: 'Brinco Flor Pequena 18K cod.:1861',
+          codigo: '1861',
+          preco: 99.9,
+          imagem: 'produto27.jpeg',
+        },
+
+        {
+          id: 3731,
+          nome: 'Brinco',
+          descricao: 'Brinco Coração Zircônia Pink  cod.:3731',
+          codigo: '3731',
+          preco: 129.9,
+          imagem: 'produto28.jpeg',
+        },
+
+        {
+          id: 3683,
+          nome: 'Brinco',
+          descricao: 'Brinco Coração Cravejado Zircônia Azul  cod.:3683',
+          codigo: '3683',
+          preco: 99.9,
+          imagem: 'produto29.jpeg',
+        },
+
+        {
+          id: 3688,
+          nome: 'Brinco',
+          descricao: 'Brinco Pedra Coração Cravejado Roxo  cod.:3688',
+          codigo: '3688',
+          preco: 129.9,
+          imagem: 'produto30.jpeg',
+        },
+
+        {
+          id: 3729,
+          nome: 'Brinco',
+          descricao: 'Brinco Base Circulo Organic Perola  cod.:3729',
+          codigo: '3729',
+          preco: 139.9,
+          imagem: 'produto31.jpeg',
+        },
+
+        {
+          id: 3614,
+          nome: 'Brinco',
+          descricao: 'Brinco Borboleta Zircônia  cod.:3614',
+          codigo: '3614',
+          preco: 159.9,
+          imagem: 'produto32.jpeg',
+        },
+
+        {
+          id: 3608,
+          nome: 'Brinco',
+          descricao: 'Brinco Flor 5 Pétalas Zirconia  cod.:3608',
+          codigo: '3608',
+          preco: 99.9,
+          imagem: 'produto33.jpeg',
+        },
+
+        {
+          id: 3497,
+          nome: 'Brinco',
+          descricao: 'Brinco Flor Cravejada Zircônia  cod.:3497',
+          codigo: '3497',
+          preco: 169.9,
+          imagem: 'produto34.jpeg',
+        },
+
+        {
+          id: 3616,
+          nome: 'Brinco',
+          descricao: 'Brinco Coração Moldura Zircônia  cod.:3616',
+          codigo: '3616',
+          preco: 169.9,
+          imagem: 'produto35.jpeg',
+        },
+
+        {
+          id: 3313,
+          nome: 'Brinco',
+          descricao: 'Brinco Organic Vazado Zircônia  cod.:3713',
+          codigo: '3713',
+          preco: 239.9,
+          imagem: 'produto36.jpeg',
+        },
+
+        {
+          id: 3735,
+          nome: 'Brinco',
+          descricao: 'Brinco Organic Irregular  cod.:3735',
+          codigo: '3735',
+          preco: 229.9,
+          imagem: 'produto37.jpeg',
+        },
+
+        {
+          id: 3140,
+          nome: 'Brinco',
+          descricao: 'Brinco Organic Flor Lisa  cod.:3140',
+          codigo: '3140',
+          preco: 149.9,
+          imagem: 'produto38.jpeg',
+        },
+
+        {
+          id: 3633,
+          nome: 'Brinco',
+          descricao: 'Brinco Triangulo Detalhe Zircônia Dourado  cod.:3633',
+          codigo: '3633',
+          preco: 209.9,
+          imagem: 'produto39.jpeg',
+        },
+
+        {
+          id: 3653,
+          nome: 'Brinco',
+          descricao: 'Brinco Triangulo Detalhe Zircônia Prata cod.:3633',
+          codigo: '3633',
+          preco: 209.9,
+          imagem: 'produto40.jpeg',
+        },
+
+        {
+          id: 3155,
+          nome: 'Brinco',
+          descricao: 'Brinco Organic Quadrado  cod.:3155',
+          codigo: '3155',
+          preco: 279.9,
+          imagem: 'produto41.jpeg',
+        },
+
+        {
+          id: 3164,
+          nome: 'Brinco',
+          descricao: 'Brinco Organic Quadrado Ródio Branco 18K cod.:3164',
+          codigo: '3164',
+          preco: 179.9,
+          imagem: 'produto42.jpeg',
+        },
+
+        {
+          id: 3956,
+          nome: 'Brinco',
+          descricao: 'Brinco Organic Liso Oval cod.:3956',
+          codigo: '3956',
+          preco: 179.9,
+          imagem: 'produto43.jpeg',
+        },
+
+        {
+          id: 3730,
+          nome: 'Brinco',
+          descricao: 'Brinco Coração Achatado cod.:3730',
+          codigo: '3730',
+          preco: 149.9,
+          imagem: 'produto44.jpeg',
+        },
+
+        {
+          id: 3730,
+          nome: 'Brinco',
+          descricao: 'Brinco Coração Achatado Prata cod.:3730',
+          codigo: '3730',
+          preco: 149.9,
+          imagem: 'produto45.jpeg',
+        },
+
+        {
+          id: 3148,
+          nome: 'Brinco',
+          descricao: 'Brinco Organic Cravejado Zircônia 18K cod.:3148',
+          codigo: '3148',
+          preco: 249.9,
+          imagem: 'produto46.jpeg',
+        },
+
+        {
+          id: 3630,
+          nome: 'Brinco',
+          descricao: 'Brinco Quadrado Moldura cod.:3630',
+          codigo: '3630',
+          preco: 149.9,
+          imagem: 'produto47.jpeg',
+        },
+
+        {
+          id: 3010,
+          nome: 'Brinco',
+          descricao: 'Brinco Base Zircônia Fussion 18K cod.:3010',
+          codigo: '3010',
+          preco: 329.9,
+          imagem: 'produto48.jpeg',
+        },
+
+        {
+          id: 3465,
+          nome: 'Brinco',
+          descricao: 'Brinco Coração Liso M cod.:3465',
+          codigo: '3465',
+          preco: 129.9,
+          imagem: 'produto49.jpeg',
+        },
+
+        {
+          id: 2996,
+          nome: 'Brinco',
+          descricao: 'Brinco 8 Detalhes Zircônia cod.:2996',
+          codigo: '2996',
+          preco: 329.9,
+          imagem: 'produto50.jpeg',
+        },
+
+        {
+          id: 1791,
+          nome: 'Brinco',
+          descricao: 'Brinco 8 Detalhe Zircônia cod.:1791',
+          codigo: '1791',
+          preco: 329.9,
+          imagem: 'produto51.jpeg',
+        },
+
+        {
+          id: 3185,
+          nome: 'Brinco',
+          descricao: 'Brinco Pizza Cravejado 18K cod.:3185',
+          codigo: '3185',
+          preco: 269.9,
+          imagem: 'produto52.jpeg',
+        },
+
+        {
+          id: 3953,
+          nome: 'Brinco',
+          descricao: 'Brinco 7 Pétalas Zircônia cod.:3953',
+          codigo: '3953',
+          preco: 269.9,
+          imagem: 'produto53.jpeg',
+        },
+
+        {
+          id: 3725,
+          nome: 'Brinco',
+          descricao: 'Brinco Argola Coração cod.:3725',
+          codigo: '3725',
+          preco: 249.9,
+          imagem: 'produto54.jpeg',
+        },
+
+        {
+          id: 3725,
+          nome: 'Brinco',
+          descricao: 'Brinco Argola Coração Prata cod.:3725',
+          codigo: '3725',
+          preco: 249.9,
+          imagem: 'produto55.jpeg',
+        },
+
+        {
+          id: 3187,
+          nome: 'Brinco',
+          descricao: 'Brinco Coração 18K  cod.:3187',
+          codigo: '3187',
+          preco: 219.9,
+          imagem: 'produto56.jpeg',
+        },
+
+        {
+          id: 3679,
+          nome: 'Brinco',
+          descricao: 'Brinco 2 Tons Flor e Pétala  cod.:3679',
+          codigo: '3679',
+          preco: 199.9,
+          imagem: 'produto57.jpeg',
+        },
+
+        {
+          id: 3169,
+          nome: 'Brinco',
+          descricao: 'Brinco Redondo Pedra Natural  cod.:3169',
+          codigo: '3169',
+          preco: 189.9,
+          imagem: 'produto58.jpeg',
+        },
+
+        {
+          id: 3680,
+          nome: 'Brinco',
+          descricao: 'Brinco 2 Tons  cod.:3680',
+          codigo: '3680',
+          preco: 199.9,
+          imagem: 'produto59.jpeg',
+        },
+
+        {
+          id: 3603,
+          nome: 'Brinco',
+          descricao: 'Brinco 2 Borboletas Zircônias  cod.:3603',
+          codigo: '3603',
+          preco: 119.9,
+          imagem: 'produto60.jpeg',
+        },
+
+        {
+          id: 3603,
+          nome: 'Brinco',
+          descricao: 'Brinco 2 Borboletas Zircônias Prata  cod.:3603',
+          codigo: '3603',
+          preco: 119.9,
+          imagem: 'produto61.jpeg',
+        },
+
+        {
+          id: 3958,
+          nome: 'Brinco',
+          descricao: 'Brinco Folhas Zircônia  cod.:3958',
+          codigo: '3958',
+          preco: 189.9,
+          imagem: 'produto62.jpeg',
+        },
+
+        {
+          id: 3909,
+          nome: 'Brinco',
+          descricao: 'Brinco Pendulo Quadrado  cod.:3909',
+          codigo: '3909',
+          preco: 189.9,
+          imagem: 'produto63.jpeg',
+        },
+
+        {
+          id: 2706,
+          nome: 'Brinco',
+          descricao: 'Brinco Organic Liso  cod.:2706',
+          codigo: '2706',
+          preco: 149.9,
+          imagem: 'produto64.jpeg',
+        },
+
+        {
+          id: 2443,
+          nome: 'Brinco',
+          descricao: 'Brinco Perola 18K  cod.:2443',
+          codigo: '2443',
+          preco: 249.9,
+          imagem: 'produto65.jpeg',
+        },
+
+        {
+          id: 3001,
+          nome: 'Brinco',
+          descricao: 'Brinco Circulo Flor Interna 18K  cod.:3001',
+          codigo: '3001',
+          preco: 99.9,
+          imagem: 'produto66.jpeg',
+        },
+
+        {
+          id: 3001,
+          nome: 'Brinco',
+          descricao: 'Brinco Circulo Flor Interna Prata 18K  cod.:3001',
+          codigo: '3001',
+          preco: 99.9,
+          imagem: 'produto67.jpeg',
+        },
+
+        {
+          id: 2678,
+          nome: 'Brinco',
+          descricao: ' Brinco Gota Lisa 18K   cod.:2678',
+          codigo: '2678',
+          preco: 199.9,
+          imagem: 'produto68.jpeg',
+        },
+
+        {
+          id: 3926,
+          nome: 'Brinco',
+          descricao: 'Brinco Duas Flores cod.:3926',
+          codigo: '3926',
+          preco: 54.9,
+          imagem: 'produto69.jpeg',
+        },
+
+        {
+          id: 3931,
+          nome: 'Brinco',
+          descricao: 'Brinco Coração Gordinho Zircônia cod.:3931',
+          cod: '3931',
+          preco: 99.9,
+          imagem: 'produto70.jpeg',
+        },
+
+        {
+          id: 3931,
+          nome: 'Brinco',
+          descricao: 'Brinco Coração Gordinho Zircônia Prata cod.:3931',
+          cod: '3931',
+          preco: 99.9,
+          imagem: 'produto71.jpeg',
+        },
+
+        {
+          id: 3930,
+          nome: 'Brinco',
+          descricao: 'Brinco Concha Detalhe Zircônia cod.:3930',
+          codigo: '3930',
+          preco: 139.9,
+          imagem: 'produto72.jpeg',
+        },
+
+        {
+          id: 3005,
+          nome: 'Brinco',
+          descricao: 'Brinco Laço Liso cod.:3005',
+          codigo: '3005',
+          preco: 79.9,
+          imagem: 'produto73.jpeg',
+        },
+
+        {
+          id: 3607,
+          nome: 'Brinco',
+          descricao: 'Brinco Coração Detalhe Zircônia 18K  cod.:3607',
+          codigo: '3607',
+          preco: 189.9,
+          imagem: 'produto74.jpeg',
+        },
+
+        {
+          id: 3624,
+          nome: 'Brinco',
+          descricao: 'Brinco Moldura Circular Tigre Ródio Branco cod.:3624',
+          codigo: '3624',
+          preco: 99.9,
+          imagem: 'produto75.jpeg',
+        },
+
+        {
+          id: 1859,
+          nome: 'Brinco',
+          descricao: 'Brinco Gota Zircônia de Pressão 18K cod.:1859',
+          codigo: '1859',
+          preco: 219.9,
+          imagem: 'produto76.jpeg',
+        },
+
+        {
+          id: 782,
+          nome: 'Brinco',
+          descricao: 'Brinco Redondo Ponto De Luz cod.:782',
+          codigo: '782',
+          preco: 129.9,
+          imagem: 'produto77.jpeg',
+        },
+
+        {
+          id: 3182,
+          nome: 'Brinco',
+          descricao: 'Brinco Flor Preta Prata 925 cod.:3182',
+          codigo: '3182',
+          preco: 179.9,
+          imagem: 'produto78.jpeg',
+        },
+
+        {
+          id: 3021,
+          nome: 'Brinco',
+          descricao: 'Brinco Quadrado Com Perola Dourado 18K cod.:3021',
+          codigo: '3021',
+          preco: 149.9,
+          imagem: 'produto79.jpeg',
+        },
+
+        {
+          id: 2703,
+          nome: 'Brinco',
+          descricao: 'Argolinha São Bento cod.:2703',
+          codigo: '2703',
+          preco: 129.9,
+          imagem: 'produto80.jpeg',
+        },
+      ];
+
+      let carrinho = [];
+      let todasImagens = [];
+      let currentIndex = 0;
+
+      // ===================== GERA PRODUTOS NA TELA =====================
+      function gerarProdutos(lista = produtos, mostrarTodos = false) {
+        const container = document.getElementById('produtos-container');
+        const listaFiltrada = mostrarTodos ? lista : lista.slice(0, 12);
+
+        container.innerHTML = listaFiltrada
+          .map(
+            (p) => `
+        <div class="produto" data-name="${p.nome}">
+          <img src="${p.imagem}" alt="${p.nome}">
+          <h3 class="nome">${p.nome}</h3>
+          <p class="descricao">${p.descricao}</p>
+          <p class="preco">R$ ${p.preco.toFixed(2)}</p>
+          <button class="adicionar-carrinho" data-id="${
+            p.id
+          }">Adicionar ao Carrinho</button>
+        </div>
+      `
+          )
+          .join('');
+
+        // EVENTOS DO CARRINHO
+        container.querySelectorAll('.adicionar-carrinho').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = parseInt(btn.dataset.id, 10);
+            adicionarAoCarrinho(id);
+          });
+        });
+
+        // EVENTOS DO lIGHTBOX
+        todasImagens = [...container.querySelectorAll('.produto img')];
+        todasImagens.forEach((img, index) => {
+          img.addEventListener('click', () => {
+            lightbox.style.display = 'flex';
+            lightboxImg.src = img.src;
+            currentIndex = index;
+          });
+        });
+      }
+
+      // ===================== CARRINHO =====================
+      function adicionarAoCarrinho(id) {
+        const produto = produtos.find((p) => p.id === id);
+        if (!produto) return;
+        carrinho.push(produto);
+        atualizarCarrinho();
+        document.getElementById('carrinho').style.display = 'block';
+      }
+
+      function removerDoCarrinho(index) {
+        carrinho.splice(index, 1);
+        atualizarCarrinho();
+      }
+
+      function atualizarCarrinho() {
+        const lista = document.getElementById('carrinho-lista');
+        const totalEl = document.getElementById('total');
+        const badge = document.getElementById('qtd-carrinho');
+
+        lista.innerHTML = '';
+        let total = 0;
+        carrinho.forEach((item, index) => {
+          total += item.preco;
+          const li = document.createElement('li');
+          li.innerHTML = `${item.nome} - R$ ${item.preco.toFixed(
+            2
+          )} <button class="remover-item" data-index="${index}">Remover</button>`;
+          lista.appendChild(li);
+        });
+
+        lista.querySelectorAll('.remover-item').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            removerDoCarrinho(parseInt(btn.dataset.index, 10));
+          });
+        });
+
+        totalEl.textContent = `Total: R$ ${total.toFixed(2)}`;
+        badge.textContent = carrinho.length;
+      }
+
+      document
+        .getElementById('abrir-carrinho')
+        .addEventListener('click', () => {
+          document.getElementById('carrinho').style.display = 'block';
+        });
+      document
+        .getElementById('fechar-carrinho')
+        .addEventListener('click', () => {
+          document.getElementById('carrinho').style.display = 'none';
+        });
+
+      // FINALIZAR COMPRA DIRETO DO ARRAY DO CARRINHO
+      function finalizarCompra() {
+        if (carrinho.length === 0) {
+          alert('Seu carrinho está vazio!');
+          return;
+        }
+
+        let mensagem =
+          'Olá Rijoy, gostaria de finalizar minha compra com os seguintes itens:%0A%0A';
+
+        // MANDA PARA O WHATS , ITEM , CODIGO E PRECO
+        carrinho.forEach((item) => {
+          mensagem += `- Código: ${item.id} | ${
+            item.nome
+          } - R$ ${item.preco.toFixed(2)}\n`;
+        });
+
+        let total = carrinho.reduce((acc, item) => acc + item.preco, 0);
+        mensagem += `%0A💰 Total: R$ ${total.toFixed(2)}`;
+
+        let numeroWhatsApp = '5566992168747'; // coloque seu número
+        let url = `https://wa.me/${numeroWhatsApp}?text=${mensagem}`;
+        window.open(url, '_blank');
+      }
+
+      // ===================== BOTÃO VER MAIS =====================
+      let mostrandoTodos = false;
+      const btn = document.getElementById('verMaisBtn');
+      btn.addEventListener('click', () => {
+        mostrandoTodos = !mostrandoTodos;
+        gerarProdutos(produtos, mostrandoTodos);
+        btn.textContent = mostrandoTodos
+          ? 'Ver menos produtos'
+          : 'Ver todos os produtos';
+      });
+
+      // ===================== LIGHTBOX =====================
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const closeBtn = document.querySelector('.lightbox .close');
+      const prevBtn = document.querySelector('.lightbox .prev');
+      const nextBtn = document.querySelector('.lightbox .next');
+
+      closeBtn.addEventListener(
+        'click',
+        () => (lightbox.style.display = 'none')
+      );
+      prevBtn.addEventListener('click', () => {
+        currentIndex =
+          (currentIndex - 1 + todasImagens.length) % todasImagens.length;
+        lightboxImg.src = todasImagens[currentIndex].src;
+      });
+      nextBtn.addEventListener('click', () => {
+        currentIndex = (currentIndex + 1) % todasImagens.length;
+        lightboxImg.src = todasImagens[currentIndex].src;
+      });
+
+      // ===================TECLADO ==============================
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') lightbox.style.display = 'none';
+        if (e.key === 'ArrowRight') nextBtn.click();
+        if (e.key === 'ArrowLeft') prevBtn.click();
+      });
+
+      // ===================== SWIPE NO CELULAR =====================
+      let startX = 0;
+
+      lightbox.addEventListener('touchstart', (e) => {
+        startX = e.touches[0].clientX;
+      });
+
+      lightbox.addEventListener('touchend', (e) => {
+        let endX = e.changedTouches[0].clientX;
+        let diffX = startX - endX;
+
+        if (Math.abs(diffX) > 50) {
+          if (diffX > 0) {
+            // ARRASTOU PARA ESQUERDA → PRÓXIMA IMAGEM
+            nextBtn.click();
+          } else {
+            // ARRASTOU PARA DIREITA → IMAGEM ANTERIOR
+            prevBtn.click();
+          }
+        }
+      });
+
+      // ===================== BUSCA (Enter) =====================
+      const searchInput = document.getElementById('searchInput');
+
+      searchInput.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter') {
+          const termo = this.value.trim().toLowerCase();
+
+          const produtosFiltrados = produtos.filter(
+            (p) =>
+              p.nome.toLowerCase().includes(termo) ||
+              p.descricao.toLowerCase().includes(termo)
+          );
+
+          if (termo === '') {
+            gerarProdutos(produtos);
+          } else {
+            gerarProdutos(produtosFiltrados);
+            document
+              .getElementById('produtos-container')
+              .scrollIntoView({ behavior: 'smooth' });
+          }
+        }
+      });
+
+      // INICIA
+      gerarProdutos(produtos, false);
+
+    </script>
+  </body>
+</html>
